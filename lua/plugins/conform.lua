@@ -51,15 +51,6 @@ return {
       },
 
       formatters = {
-        ["clang-format"] = {
-          args = {
-            "-assume-filename",
-            "$FILENAME",
-            "--style",
-            "file:" .. vim.fn.stdpath("config") .. "/configs/.clang-format",
-          },
-        },
-
         sqlfluff = {
           args = {
             "format",
@@ -113,6 +104,11 @@ return {
       format_on_save = function(bufnr)
         -- Disable with a global or buffer-local variable
         if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then return end
+        -- C/C++: only format projects that ship their own style. Checked here
+        -- rather than in a formatter condition, since lsp_format = "fallback"
+        -- would otherwise hand the buffer to clangd
+        local ft = vim.bo[bufnr].filetype
+        if (ft == "c" or ft == "cpp") and not vim.fs.root(bufnr, { ".clang-format", "_clang-format" }) then return end
         return {}
       end,
     })
