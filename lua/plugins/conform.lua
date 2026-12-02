@@ -22,6 +22,17 @@ return {
       desc = "Re-enable autoformat-on-save",
     })
 
+    local format = require("davey.format")
+
+    vim.api.nvim_create_user_command("FormatDiffToggle", function(args) format.toggle(args.bang) end, {
+      desc = "Toggle formatting between changed lines and the whole buffer",
+      bang = true,
+    })
+
+    vim.keymap.set("n", "<leader>cd", function() format.toggle(false) end, {
+      desc = "Toggle format: changed lines / whole buffer",
+    })
+
     require("conform").setup({
       formatters_by_ft = {
         bash = { lsp_format = "fallback" },
@@ -109,7 +120,7 @@ return {
         -- would otherwise hand the buffer to clangd
         local ft = vim.bo[bufnr].filetype
         if (ft == "c" or ft == "cpp") and not vim.fs.root(bufnr, { ".clang-format", "_clang-format" }) then return end
-        return {}
+        format.format(bufnr)
       end,
     })
   end,

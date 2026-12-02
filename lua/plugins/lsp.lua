@@ -444,8 +444,8 @@ return {
         vim.keymap.set(
           "n",
           "<leader>cf",
-          function() vim.lsp.buf.format() end,
-          { buffer = event.buf, remap = false, desc = "Buffer format" }
+          function() require("davey.format").format(0) end,
+          { buffer = event.buf, remap = false, desc = "Format (changed lines or buffer)" }
         )
 
         vim.keymap.set(
