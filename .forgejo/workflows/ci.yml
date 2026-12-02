@@ -153,10 +153,11 @@ jobs:
       # Recorded so a red run can be attributed to a specific nightly rather than guessed at.
       - name: Report the nightly under test
         run: nvim --version | head -2
-      # blink.cmp builds a native fuzzy matcher (`build = "cargo build --release"`), and sniprun's
-      # install.sh falls back to cargo when it has no prebuilt binary for the platform. Without a
-      # toolchain both fail their build task and boot-check.sh reports them.
-      - name: Install Rust (blink.cmp and sniprun build native code)
+      # blink.cmp builds a native fuzzy matcher (`build = "cargo build --release"`), redextape builds
+      # its language server, and sniprun's install.sh falls back to cargo when it has no prebuilt
+      # binary for the platform. Without a toolchain all three fail their build task and
+      # boot-check.sh reports them.
+      - name: Install Rust (blink.cmp, redextape and sniprun build native code)
         run: |
           curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
