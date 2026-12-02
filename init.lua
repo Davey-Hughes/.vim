@@ -126,5 +126,6 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 require("davey.remap")
 require("davey.filetype")
+require("davey.gnu").setup()
 
 vim.cmd([[source $VIMDIR/vimrc]])

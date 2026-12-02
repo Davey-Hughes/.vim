@@ -33,6 +33,8 @@ return {
       desc = "Toggle format: changed lines / whole buffer",
     })
 
+    local gnu = require("davey.gnu")
+
     require("conform").setup({
       formatters_by_ft = {
         bash = { lsp_format = "fallback" },
@@ -62,6 +64,14 @@ return {
       },
 
       formatters = {
+        ["clang-format"] = {
+          -- GCC's style file isn't a .clang-format, so point clang-format at it
+          prepend_args = function(_, ctx)
+            local style = gnu.clang_format_style(ctx.filename)
+            return style and { "--style=file:" .. style } or {}
+          end,
+        },
+
         sqlfluff = {
           args = {
             "format",
@@ -119,7 +129,13 @@ return {
         -- rather than in a formatter condition, since lsp_format = "fallback"
         -- would otherwise hand the buffer to clangd
         local ft = vim.bo[bufnr].filetype
-        if (ft == "c" or ft == "cpp") and not vim.fs.root(bufnr, { ".clang-format", "_clang-format" }) then return end
+        if
+          (ft == "c" or ft == "cpp")
+          and not vim.fs.root(bufnr, { ".clang-format", "_clang-format" })
+          and not gnu.clang_format_style(vim.api.nvim_buf_get_name(bufnr))
+        then
+          return
+        end
         format.format(bufnr)
       end,
     })
