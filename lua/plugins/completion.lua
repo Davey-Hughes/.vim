@@ -43,17 +43,10 @@ return {
       { "Kaiser-Yang/blink-cmp-git", dependencies = { "nvim-lua/plenary.nvim" } },
       { "moyiz/blink-emoji.nvim" },
       {
-        "saghen/blink.compat",
-        version = "*",
-        lazy = true,
-        opts = {},
-      },
-      {
         "echasnovski/mini.icons",
         version = false,
         opts = {
           lsp = {
-            supermaven = { glyph = "" },
             ollama = { glyph = "󰳆" },
             copilot = { glyph = "" },
           },
@@ -124,7 +117,7 @@ return {
       },
 
       sources = {
-        default = { "lazydev", "lsp", "path", "snippets", "buffer", "supermaven", "emoji" },
+        default = { "lazydev", "lsp", "path", "snippets", "buffer", "emoji" },
         per_filetype = { codecompanion = { "codecompanion" } },
         providers = {
           path = { score_offset = 100 },
@@ -163,25 +156,6 @@ return {
           --   timeout_ms = 3000,
           --   score_offset = 110, -- Gives minuet higher priority among suggestions
           -- },
-          supermaven = {
-            name = "supermaven",
-            module = "blink.compat.source",
-            score_offset = 110,
-            async = true,
-            transform_items = function(_, items)
-              for _, item in ipairs(items) do
-                item.kind_name = "supermaven"
-              end
-              return items
-            end,
-            override = {
-              get_trigger_characters = function(self)
-                local trigger_characters = self:get_trigger_characters()
-                vim.list_extend(trigger_characters, { "(", ")", '"', "'", "{", "}", "<", ">", "!", "?", ",", ".", "/" })
-                return trigger_characters
-              end,
-            },
-          },
         },
       },
 
