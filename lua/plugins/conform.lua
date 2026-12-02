@@ -86,6 +86,10 @@ return {
         },
 
         stylua = {
+          -- Format the whole file and keep only the changes inside the range.
+          -- stylua's own --range-start/--range-end mangles a statement the
+          -- range covers only part of, which changed-lines formatting hits.
+          range_args = false,
           args = {
             "--search-parent-directories",
             "--stdin-filepath",
